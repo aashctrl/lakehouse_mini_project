@@ -58,13 +58,3 @@ screenshots/         app screenshots
    pip install -r requirements.txt
    streamlit run app.py
    ```
-
-## Screenshots
-![Data catalog](screenshots/01_data_catalog.png)
-![Star schema](screenshots/02_star_schema.png)
-![Business insights](screenshots/03_business_insights.png)
-![SQL explorer](screenshots/04_sql_explorer.png)
-![Pipeline and data quality](screenshots/05_pipeline_data_quality.png)
-t mtimes, since git resets them).
-  Statuses: IN_SYNC, STALE, MISSING, UNCATALOGUED.
-- SQL explorer: single SELECT/WITH only, 1000-row cap, external file access disabled.
