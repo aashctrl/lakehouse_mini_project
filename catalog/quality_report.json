@@ -1,0 +1,122 @@
+[
+  {
+    "check": "date_key is unique (duplicate keys)",
+    "table": "dim_date",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "customer_key is unique (duplicate keys)",
+    "table": "dim_customer",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "product_key is unique (duplicate keys)",
+    "table": "dim_product",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "seller_key is unique (duplicate keys)",
+    "table": "dim_seller",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "(order_id, order_item_id) is unique (duplicate rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "(order_id, payment_sequential) is unique (duplicate rows)",
+    "table": "fact_payments",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "customer_key exists in dim_customer (orphan rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "product_key exists in dim_product (orphan rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "seller_key exists in dim_seller (orphan rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "purchase_date_key exists in dim_date (orphan rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "customer_key exists in dim_customer (orphan rows)",
+    "table": "fact_payments",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "purchase_date_key exists in dim_date (orphan rows)",
+    "table": "fact_payments",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "row count equals silver order_items",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "row count equals silver payments",
+    "table": "fact_payments",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "sum(price) equals silver (difference)",
+    "table": "fact_order_items",
+    "value": -0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "sum(payment_value) equals silver (difference)",
+    "table": "fact_payments",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "row count equals silver customers",
+    "table": "dim_customer",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "price and freight are not negative (bad rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "review_score is between 1 and 5 (bad rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  },
+  {
+    "check": "purchase year/month match the partition columns (bad rows)",
+    "table": "fact_order_items",
+    "value": 0.0,
+    "status": "PASS"
+  }
+]

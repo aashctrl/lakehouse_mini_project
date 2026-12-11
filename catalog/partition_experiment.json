@@ -1,0 +1,46 @@
+[
+  {
+    "layout": "no partitioning",
+    "partitions": 1,
+    "files": 1,
+    "avg_file_KB": 6324.4,
+    "total_MB": 6.48,
+    "files_read_for_one_month": 1,
+    "MB_read_for_one_month": 6.48,
+    "query_ms": 1.6,
+    "write_seconds": 1.8
+  },
+  {
+    "layout": "by year",
+    "partitions": 3,
+    "files": 3,
+    "avg_file_KB": 2143.8,
+    "total_MB": 6.59,
+    "files_read_for_one_month": 1,
+    "MB_read_for_one_month": 2.97,
+    "query_ms": 1.9,
+    "write_seconds": 1.8
+  },
+  {
+    "layout": "by year + month (chosen)",
+    "partitions": 24,
+    "files": 24,
+    "avg_file_KB": 285.3,
+    "total_MB": 7.01,
+    "files_read_for_one_month": 1,
+    "MB_read_for_one_month": 0.52,
+    "query_ms": 15.9,
+    "write_seconds": 2.6
+  },
+  {
+    "layout": "by year + month + day",
+    "partitions": 616,
+    "files": 616,
+    "avg_file_KB": 16.7,
+    "total_MB": 10.54,
+    "files_read_for_one_month": 30,
+    "MB_read_for_one_month": 0.71,
+    "query_ms": 72.3,
+    "write_seconds": 13.1
+  }
+]

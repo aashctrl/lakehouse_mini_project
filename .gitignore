@@ -1,0 +1,9 @@
+data/raw/
+*.crc
+__pycache__/
+*.pyc
+.venv/
+catalog/*.tmp
+report/*.docx
+report/_*.png
+.idea/

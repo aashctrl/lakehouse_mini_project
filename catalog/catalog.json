@@ -1,0 +1,961 @@
+{
+  "built_at": "2026-12-11T04:30:36+00:00",
+  "run": {
+    "run_id": "c54c26f6",
+    "duration_seconds": 184.2,
+    "spark_version": "4.0.5",
+    "synthetic_data": false
+  },
+  "tables": [
+    {
+      "table": "bronze_customers",
+      "layer": "bronze",
+      "path": "data/bronze/customers",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 6993459,
+      "row_count": 99441,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_unique_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_orders",
+      "layer": "bronze",
+      "path": "data/bronze/orders",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 10449530,
+      "row_count": 99441,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_purchase_timestamp",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_approved_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_delivered_carrier_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_delivered_customer_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_estimated_delivery_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ],
+      "data_from": "2016-09-04",
+      "data_to": "2018-10-17"
+    },
+    {
+      "table": "bronze_order_items",
+      "layer": "bronze",
+      "path": "data/bronze/order_items",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 6789698,
+      "row_count": 112650,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_item_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "shipping_limit_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "price",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "freight_value",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_payments",
+      "layer": "bronze",
+      "path": "data/bronze/payments",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 3848334,
+      "row_count": 103886,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_sequential",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_installments",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_value",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_reviews",
+      "layer": "bronze",
+      "path": "data/bronze/reviews",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 9527336,
+      "row_count": 99224,
+      "columns": [
+        {
+          "name": "review_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_score",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_comment_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_comment_message",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_creation_date",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_answer_timestamp",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_products",
+      "layer": "bronze",
+      "path": "data/bronze/products",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 1367136,
+      "row_count": 32951,
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_category_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_name_lenght",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_description_lenght",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_photos_qty",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_weight_g",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_length_cm",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_height_cm",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_width_cm",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_sellers",
+      "layer": "bronze",
+      "path": "data/bronze/sellers",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 131962,
+      "row_count": 3095,
+      "columns": [
+        {
+          "name": "seller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_zip_code_prefix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "bronze_category_translation",
+      "layer": "bronze",
+      "path": "data/bronze/category_translation",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 4132,
+      "row_count": 71,
+      "columns": [
+        {
+          "name": "product_category_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_category_name_english",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_source_file",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "_ingested_at",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "silver_customers",
+      "layer": "silver",
+      "path": "data/silver/customers",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 6833972,
+      "row_count": 99441,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_unique_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_state",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "silver_orders",
+      "layer": "silver",
+      "path": "data/silver/orders",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 10704601,
+      "row_count": 99441,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_purchase_timestamp",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_approved_at",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_delivered_carrier_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_delivered_customer_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_estimated_delivery_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "delivery_days",
+          "type": "INTEGER"
+        },
+        {
+          "name": "delivery_delay_days",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_late",
+          "type": "BOOLEAN"
+        }
+      ],
+      "data_from": "2016-09-04",
+      "data_to": "2018-10-17"
+    },
+    {
+      "table": "silver_order_items",
+      "layer": "silver",
+      "path": "data/silver/order_items",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 7006879,
+      "row_count": 112650,
+      "columns": [
+        {
+          "name": "seller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "shipping_limit_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "price",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "freight_value",
+          "type": "DOUBLE"
+        }
+      ]
+    },
+    {
+      "table": "silver_payments",
+      "layer": "silver",
+      "path": "data/silver/payments",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 3582015,
+      "row_count": 103877,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_sequential",
+          "type": "INTEGER"
+        },
+        {
+          "name": "payment_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_installments",
+          "type": "INTEGER"
+        },
+        {
+          "name": "payment_value",
+          "type": "DOUBLE"
+        }
+      ]
+    },
+    {
+      "table": "silver_reviews",
+      "layer": "silver",
+      "path": "data/silver/reviews",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 9406039,
+      "row_count": 99224,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_score",
+          "type": "INTEGER"
+        },
+        {
+          "name": "review_comment_title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_comment_message",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "review_creation_date",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "review_answer_timestamp",
+          "type": "TIMESTAMP"
+        }
+      ]
+    },
+    {
+      "table": "silver_products",
+      "layer": "silver",
+      "path": "data/silver/products",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 1352918,
+      "row_count": 32951,
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_category_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_name_length",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_description_length",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_photos_qty",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_weight_g",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_length_cm",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_height_cm",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_width_cm",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    {
+      "table": "silver_sellers",
+      "layer": "silver",
+      "path": "data/silver/sellers",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 129201,
+      "row_count": 3095,
+      "columns": [
+        {
+          "name": "seller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_zip_code_prefix",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_state",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "dim_date",
+      "layer": "gold",
+      "path": "data/gold/dim_date",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 9630,
+      "row_count": 774,
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "full_date",
+          "type": "DATE"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "day",
+          "type": "INTEGER"
+        },
+        {
+          "name": "weekday_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_weekend",
+          "type": "BOOLEAN"
+        }
+      ],
+      "data_from": "2016-09-04",
+      "data_to": "2018-10-17"
+    },
+    {
+      "table": "dim_customer",
+      "layer": "gold",
+      "path": "data/gold/dim_customer",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 7209590,
+      "row_count": 99441,
+      "columns": [
+        {
+          "name": "customer_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_unique_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "dim_product",
+      "layer": "gold",
+      "path": "data/gold/dim_product",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 1387622,
+      "row_count": 32951,
+      "columns": [
+        {
+          "name": "product_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_category_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "product_photos_qty",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_weight_g",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_length_cm",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_height_cm",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_width_cm",
+          "type": "INTEGER"
+        }
+      ]
+    },
+    {
+      "table": "dim_seller",
+      "layer": "gold",
+      "path": "data/gold/dim_seller",
+      "format": "parquet (snappy)",
+      "partition_columns": [],
+      "partition_count": 0,
+      "file_count": 1,
+      "total_bytes": 141849,
+      "row_count": 3095,
+      "columns": [
+        {
+          "name": "seller_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "seller_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_city",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "seller_zip_code_prefix",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "table": "fact_order_items",
+      "layer": "gold",
+      "path": "data/gold/fact_order_items",
+      "format": "parquet (snappy)",
+      "partition_columns": [
+        "order_year",
+        "order_month"
+      ],
+      "partition_count": 24,
+      "file_count": 24,
+      "total_bytes": 6931839,
+      "row_count": 112650,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "order_item_id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "customer_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "product_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "seller_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "purchase_date_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "purchase_ts",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "order_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "price",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "freight_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "item_total",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "delivery_days",
+          "type": "INTEGER"
+        },
+        {
+          "name": "delivery_delay_days",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_late",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "review_score",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "order_month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "order_year",
+          "type": "BIGINT"
+        }
+      ],
+      "data_from": "2016-09-04",
+      "data_to": "2018-09-03"
+    },
+    {
+      "table": "fact_payments",
+      "layer": "gold",
+      "path": "data/gold/fact_payments",
+      "format": "parquet (snappy)",
+      "partition_columns": [
+        "order_year"
+      ],
+      "partition_count": 3,
+      "file_count": 3,
+      "total_bytes": 4134497,
+      "row_count": 103877,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_sequential",
+          "type": "INTEGER"
+        },
+        {
+          "name": "customer_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "purchase_date_key",
+          "type": "INTEGER"
+        },
+        {
+          "name": "payment_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "payment_installments",
+          "type": "INTEGER"
+        },
+        {
+          "name": "payment_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "order_year",
+          "type": "BIGINT"
+        }
+      ]
+    }
+  ]
+}

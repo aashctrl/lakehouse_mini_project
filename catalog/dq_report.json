@@ -1,0 +1,181 @@
+{
+  "run_id": "c54c26f6",
+  "rules": [
+    {
+      "table": "customers",
+      "rule": "customer_id is not null",
+      "action": "rejected",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "customers",
+      "rule": "one row per customer_id",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "sellers",
+      "rule": "one row per seller_id",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 3095,
+      "rows_after": 3095
+    },
+    {
+      "table": "products",
+      "rule": "one row per product_id",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 32951,
+      "rows_after": 32951
+    },
+    {
+      "table": "products",
+      "rule": "weight <= 0 treated as unknown (NULL)",
+      "action": "repaired",
+      "rows_affected": 4,
+      "rows_before": 32951,
+      "rows_after": 32951
+    },
+    {
+      "table": "products",
+      "rule": "missing category set to 'unknown'",
+      "action": "repaired",
+      "rows_affected": 610,
+      "rows_before": 32951,
+      "rows_after": 32951
+    },
+    {
+      "table": "orders",
+      "rule": "order_id, customer_id and purchase time are not null",
+      "action": "rejected",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "orders",
+      "rule": "one row per order_id",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "orders",
+      "rule": "status is a known value",
+      "action": "rejected",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "orders",
+      "rule": "customer_id exists in customers",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "orders",
+      "rule": "delivered before purchase -> delivery date set to NULL",
+      "action": "repaired",
+      "rows_affected": 0,
+      "rows_before": 99441,
+      "rows_after": 99441
+    },
+    {
+      "table": "order_items",
+      "rule": "one row per (order_id, order_item_id)",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 112650,
+      "rows_after": 112650
+    },
+    {
+      "table": "order_items",
+      "rule": "price > 0 and freight_value >= 0",
+      "action": "rejected",
+      "rows_affected": 0,
+      "rows_before": 112650,
+      "rows_after": 112650
+    },
+    {
+      "table": "order_items",
+      "rule": "order_id exists in orders",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 112650,
+      "rows_after": 112650
+    },
+    {
+      "table": "order_items",
+      "rule": "product_id exists in products",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 112650,
+      "rows_after": 112650
+    },
+    {
+      "table": "order_items",
+      "rule": "seller_id exists in sellers",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 112650,
+      "rows_after": 112650
+    },
+    {
+      "table": "payments",
+      "rule": "one row per (order_id, payment_sequential)",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 103886,
+      "rows_after": 103886
+    },
+    {
+      "table": "payments",
+      "rule": "payment_value > 0 and type is defined",
+      "action": "rejected",
+      "rows_affected": 9,
+      "rows_before": 103886,
+      "rows_after": 103877
+    },
+    {
+      "table": "payments",
+      "rule": "order_id exists in orders",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 103877,
+      "rows_after": 103877
+    },
+    {
+      "table": "reviews",
+      "rule": "one row per (review_id, order_id)",
+      "action": "deduplicated",
+      "rows_affected": 0,
+      "rows_before": 99224,
+      "rows_after": 99224
+    },
+    {
+      "table": "reviews",
+      "rule": "review_score between 1 and 5",
+      "action": "rejected",
+      "rows_affected": 0,
+      "rows_before": 99224,
+      "rows_after": 99224
+    },
+    {
+      "table": "reviews",
+      "rule": "order_id exists in orders",
+      "action": "rejected (orphan)",
+      "rows_affected": 0,
+      "rows_before": 99224,
+      "rows_after": 99224
+    }
+  ]
+}

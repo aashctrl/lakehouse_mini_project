@@ -1,0 +1,5 @@
+# Needed to RUN THE APP (this is the file Streamlit Community Cloud installs)
+streamlit>=1.50
+duckdb>=1.1
+pandas>=2.2
+pyarrow>=15
